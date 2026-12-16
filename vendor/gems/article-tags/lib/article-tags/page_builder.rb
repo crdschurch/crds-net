@@ -1,4 +1,5 @@
 require 'fileutils'
+require_relative '../../../../../lib/crds/generated_page_paginator'
 
 module Jekyll
   module ArticleTags
@@ -62,7 +63,7 @@ module Jekyll
           site.pages << page
 
           # Run the paginator.
-          ::PagingMisterHyde::Paginator.new(site, page)
+          CRDS::GeneratedPagePaginator.new(site, page)
         end
 
         def generate_pages

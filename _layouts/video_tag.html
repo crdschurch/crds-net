@@ -30,8 +30,8 @@ paginate:
           {% include _preloader.html %}
         </div>
       </div>
-      {% assign link_root = "/media/videos/tags/" | append: page.slug %}
-      {% include _pagination.html collection="videos" remote=true %}
+      {% assign link_root = "videos/tags/" | append: page.slug %}
+      {% include _pagination.html collection="videos" remote=true link_root=link_root %}
     </div>
   </div>
 </div>
