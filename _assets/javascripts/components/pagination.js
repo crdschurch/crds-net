@@ -84,8 +84,11 @@ CRDS.PageLoader.prototype.activatePage = function(type) {
 $(document).ready(function() {
   new CRDS.Pagination();
 
+  const pagination = document.querySelector('.input-pagination');
+  if (!pagination) return;
+
+  const paginationRoot = pagination.dataset.paginationRoot;
   const currentPage = parseInt(document.getElementById("pagination-current-page").getAttribute("placeholder"));
-  const protocolAndHost = `${window.location.protocol}//${window.location.host}`
   const totalPaginatedPages = parseInt(document.getElementById("total_pages").innerText);
   let canNavigate = true;
 
@@ -115,28 +118,28 @@ $(document).ready(function() {
     }
   }
 
+  function navigateToPage(pageNumber) {
+    window.location.href = pageNumber === 1
+      ? `${paginationRoot}/`
+      : `${paginationRoot}/page/${pageNumber}/`;
+  }
+
   function moveBackOnePage() {
-    if (currentPage > 2) {
-      window.location.href = `${protocolAndHost}/media/articles/page/${currentPage - 1}/`;
-    } else {
-      window.location.href = `${protocolAndHost}/media/articles/`;
+    if (currentPage > 1) {
+      navigateToPage(currentPage - 1);
     }
   }
 
   function moveForwardOnePage() {
     if (currentPage < totalPaginatedPages) {
-      window.location.href = `${protocolAndHost}/media/articles/page/${parseInt(currentPage) + 1}/`;
-    } else {
-      window.location.href = `${protocolAndHost}/media/articles/page/${totalPaginatedPages}`;
+      navigateToPage(currentPage + 1);
     }
   }
 
   function navigateToPageByInput() {
-    if (pageIsWithinPaginationBounds()) {
-      const pageToNavigateTo = paginationInputValue();
-      window.location.href = `${protocolAndHost}/media/articles/page/${pageToNavigateTo}/`;
-    } else if (paginationInputValue() == 1) {
-      window.location.href = `${protocolAndHost}/media/articles/`;
+    const pageToNavigateTo = paginationInputValue();
+    if (pageToNavigateTo >= 1 && pageToNavigateTo <= totalPaginatedPages) {
+      navigateToPage(pageToNavigateTo);
     } else {
       console.log('Cant navigate past bounds of paginated collection');
     }
@@ -144,10 +147,6 @@ $(document).ready(function() {
 
   function paginationInputValue() {
     return parseInt(document.getElementById("pagination-current-page").value);
-  }
-
-  function pageIsWithinPaginationBounds() {
-    return paginationInputValue() > 1 && paginationInputValue() <= totalPaginatedPages;
   }
 
   checkIfNavigationButtonsNeedDeactivation();
