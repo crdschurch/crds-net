@@ -17,8 +17,11 @@ plugins:
   - jekyll-contentful
 
 # UserWay (accessibility widget) is not loaded on these pages. Use the page's URL
-# with a leading and trailing slash, e.g. /giving/. Read by _includes/_userway.html.
+# with a leading and trailing slash, in lowercase, e.g. /giving/. Read by
+# _includes/_userway.html.
 userway_excluded_paths:
+  # Password entry: the crds-sign-in form renders in the page, not in an iframe.
+  - /signin/
   # Payment details are typed into the Apollos giving embed here.
   - /giving/
   # Carried over from the permalink check that was in no-header-no-footer.html.
