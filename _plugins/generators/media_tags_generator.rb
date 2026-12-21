@@ -1,4 +1,4 @@
-require 'paging-mister-hyde'
+require_relative '../../lib/crds/generated_page_paginator'
 
 module Jekyll
   class MediaTagsGenerator < Jekyll::Generator
@@ -26,7 +26,7 @@ module Jekyll
           # Inject the page into the site's pages.
           site.pages << page
           # Run the paginator.
-          ::PagingMisterHyde::Paginator.new(site, page)
+          CRDS::GeneratedPagePaginator.new(site, page)
         end
       end
 
