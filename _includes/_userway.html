@@ -1,0 +1,12 @@
+{%- comment -%}
+  UserWay accessibility widget. It is a third-party script with full access to
+  the page, so it stays off the pages listed in site.userway_excluded_paths
+  (_config.yml). page.url is normalized to "/path/" so the list can use one form.
+  If that list is missing, the widget loads nowhere rather than everywhere.
+{%- endcomment -%}
+{%- if site.jekyll_env == "production" and site.userway_excluded_paths -%}
+  {%- assign userway_page_path = page.url | remove: "index.html" | append: "/" | replace: "//", "/" | downcase -%}
+  {%- unless site.userway_excluded_paths contains userway_page_path %}
+  <script src="https://cdn.userway.org/widget.js" data-account="RCwaT3oWqd"></script>
+  {%- endunless -%}
+{%- endif -%}
